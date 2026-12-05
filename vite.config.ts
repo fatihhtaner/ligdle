@@ -7,6 +7,7 @@ import { render } from "./src/content/render";
 
 /** Oyun dışındaki statik sayfalar: [adres, başlık]. Alt menü ve site haritası bu listeden kurulur. */
 const PAGES: [string, string][] = [
+  ["kim-bu", "Kim bu?"],
   ["rehber", "Rehber"],
   ["arsiv", "Arşiv"],
   ["hakkinda", "Hakkında"],

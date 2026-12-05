@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Board, TILE_STEP } from "./components/Board";
 import { Clues } from "./components/Clues";
 import { HowTo } from "./components/HowTo";
@@ -34,7 +34,7 @@ function freeGame(previous: number, level: Level): GameState {
   return { mode: "free", level, answer, guesses: [], won: false, revealed: false };
 }
 
-export default function App() {
+export default function App({ tabs }: { tabs?: ReactNode }) {
   const [game, setGame] = useState<GameState>(dailyGame);
   /** Az önce tahmin edilen oyuncu: yalnızca onun satırı animasyonla açılır. */
   const [fresh, setFresh] = useState(-1);
@@ -132,6 +132,8 @@ export default function App() {
         </div>
       </header>
 
+      {tabs}
+
       <div className="bar">
         <div className="modes" data-mode={game.mode} role="group" aria-label="Oyun modu">
           <button aria-pressed={game.mode === "daily"} onClick={() => game.mode !== "daily" && reset(dailyGame())}>Günlük</button>
@@ -188,6 +190,7 @@ export default function App() {
       <section className="more" aria-labelledby="more-title">
         <h2 id="more-title">Oyundan sonra</h2>
         <ul className="cards">
+          <li><a href={`${BASE}#kim-bu`}><strong>Kim bu?</strong><span>Günün ikinci bulmacası: gizli futbolcuyu en az ipucuyla bul.</span></a></li>
           <li><a href={`${BASE}arsiv/`}><strong>Arşiv</strong><span>Daha önceki günlerde hangi oyuncular çıktı?</span></a></li>
           {ARTICLES.slice(0, 3).map(([slug, title, description]) => (
             <li key={slug}><a href={`${BASE}rehber/${slug}/`}><strong>{title}</strong><span>{description}</span></a></li>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CAPS, decade, NATIONS, POS_LABEL } from "../game/rules";
+import { copyText } from "../game/share";
 import { BUCKETS, type Stats } from "../game/stats";
 import type { Player } from "../game/types";
 
@@ -58,7 +59,8 @@ function PlayerCard({ p }: { p: Player }) {
   );
 }
 
-function StatsView({ stats }: { stats: Stats }) {
+/** Kayıtlı istatistikler ve dağılım; "Kim bu?" modu kendi dilimleri ve ortalama başlığıyla kullanır. */
+export function StatsView({ stats, buckets = BUCKETS, average = "Ortalama tahmin" }: { stats: Stats; buckets?: string[]; average?: string }) {
   const top = Math.max(1, ...stats.dist);
   return (
     <div className="stats">
@@ -66,10 +68,10 @@ function StatsView({ stats }: { stats: Stats }) {
         <div><dt>Bulunan gün</dt><dd>{stats.played}</dd></div>
         <div><dt>Seri</dt><dd>{stats.streak}</dd></div>
         <div><dt>En uzun seri</dt><dd>{stats.best}</dd></div>
-        <div><dt>Ortalama tahmin</dt><dd>{stats.average ? stats.average.toLocaleString("tr", { maximumFractionDigits: 1 }) : "–"}</dd></div>
+        <div><dt>{average}</dt><dd>{stats.average ? stats.average.toLocaleString("tr", { maximumFractionDigits: 1 }) : "–"}</dd></div>
       </dl>
-      <div className="dist" aria-label="Tahmin sayısı dağılımı">
-        {BUCKETS.map((b, i) => (
+      <div className="dist" aria-label={`${average} dağılımı`}>
+        {buckets.map((b, i) => (
           <div key={b} className={`bar-row${i === stats.last ? " today" : ""}`}>
             <span>{b}</span>
             <i style={{ width: `${Math.max(8, (stats.dist[i] / top) * 100)}%` }}>{stats.dist[i]}</i>
@@ -83,21 +85,7 @@ function StatsView({ stats }: { stats: Stats }) {
 export function WinBox({ won, answer, guessCount, daily, late, clock, stats, yesterday, shareText, onAgain }: Props) {
   const [copyLabel, setCopyLabel] = useState("Sonucu kopyala");
 
-  const copy = async () => {
-    const text = shareText();
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopyLabel("Kopyalandı");
-    } catch {
-      // Panoya yazma izni yoksa eski yöntem
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); setCopyLabel("Kopyalandı"); } catch { setCopyLabel("Kopyalanamadı"); }
-      ta.remove();
-    }
-  };
+  const copy = async () => setCopyLabel(await copyText(shareText()) ? "Kopyalandı" : "Kopyalanamadı");
 
   return (
     <div className={`win${late ? " late" : ""}`}>

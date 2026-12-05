@@ -11,8 +11,8 @@ function rng(seed: number) {
 }
 
 /** Günlük cevap sırası: oyuncu indekslerinin sabit tohumla karıştırılmış hali. Herkeste aynı. */
-export function dailyOrder(count: number): number[] {
-  const r = rng(SEED), a = Array.from({ length: count }, (_, i) => i);
+export function dailyOrder(count: number, seed = SEED): number[] {
+  const r = rng(seed), a = Array.from({ length: count }, (_, i) => i);
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
@@ -34,4 +34,14 @@ export function untilMidnight(now = new Date()) {
   const ms = today(now).getTime() + 864e5 - now.getTime();
   const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
   return [h, m, s].map(x => String(x).padStart(2, "0")).join(":");
+}
+
+/** "Kim bu?" modunun tohumu: ana oyundan bağımsız bir sıra */
+const CLUE_SEED = SEED + 7;
+
+/** "Kim bu?" modunda günün cevabı (havuzdaki sıra). Aynı gün ana oyunun cevabıyla çakışırsa sıradaki oyuncu alınır. */
+export function clueAnswer(count: number, now = new Date()) {
+  const order = dailyOrder(count, CLUE_SEED), n = dayNumber(now), len = order.length;
+  const at = (k: number) => order[((k % len) + len) % len];
+  return at(n) === dailyAnswer(count, now) ? at(n + 1) : at(n);
 }

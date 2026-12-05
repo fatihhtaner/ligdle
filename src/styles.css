@@ -411,3 +411,52 @@ table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
   .meta .streak { margin: 0; }
   .topnav { margin-bottom: -16px; }
 }
+
+/* Kim bu? modu: gizli futbolcunun ipucu kartları, açıldıkça çevrilir. */
+.kb-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.kb-lives { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+.kb-lives i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.kb-lives i.on { background: var(--accent); }
+.kb-lives span { margin-left: 4px; }
+.kb-open {
+  font: 600 15px var(--f-body); border: 0; border-radius: 999px; padding: 11px 22px; cursor: pointer;
+  background: var(--accent); color: var(--accent-fg); box-shadow: 0 2px 10px var(--ring); transition: filter .2s, transform .2s;
+}
+.kb-open:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.kb-open:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.kb-wrong { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kb-wrong li {
+  font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--muted);
+  box-shadow: var(--shadow-sm); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.kb-clues { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, calc(50% - 6px)), 1fr)); gap: 12px; perspective: 1200px; }
+.kb-clue {
+  background: var(--surface); border-radius: 20px; padding: 16px 20px 18px; box-shadow: var(--shadow-sm);
+  border: 2px solid transparent; display: flex; flex-direction: column; gap: 4px; min-height: 96px;
+}
+.kb-clue.wide { grid-column: 1 / -1; }
+.kb-label { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.kb-value { font: 800 24px/1.2 var(--f-display); }
+.kb-clue:not(.on) .kb-value { color: color-mix(in srgb, var(--muted) 45%, transparent); font-size: 32px; }
+.kb-clue.on { box-shadow: var(--shadow); }
+.kb-clue.fresh { border-color: var(--accent); animation: kb-flip .6s cubic-bezier(.22, .8, .32, 1) both; }
+.kb-extra { font-size: 12px; color: var(--muted); }
+.kb-clue.unused { opacity: .6; box-shadow: var(--shadow-sm); }
+.kb-hint { margin: 0; color: var(--muted); font-size: 14px; }
+.win .kb-next { font-size: 14px; }
+.win .kb-next a { color: inherit; font-weight: 600; }
+@keyframes kb-flip { from { transform: rotateX(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .kb-clue.fresh { animation: none; } }
+@media (max-width: 520px) {
+  .kb-clue { padding: 12px 14px 14px; min-height: 76px; border-radius: 16px; }
+  .kb-value { font-size: 19px; }
+  .kb-clue:not(.on) .kb-value { font-size: 26px; }
+  .kb-label { font-size: 11px; }
+}
+
+/* Ana sayfadaki iki oyun: Kim bu? ve Klasik Ligdle arasında geniş bir sekme düğmesi */
+.game-tabs { display: grid; justify-items: center; gap: 8px; }
+.game-tabs .modes { width: min(100%, 440px); padding: 5px; box-shadow: var(--shadow); }
+.game-tabs .modes::before { top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); }
+.game-tabs .modes button { font: 700 16px var(--f-display); padding: 11px 12px; }
+.game-tabs p { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }

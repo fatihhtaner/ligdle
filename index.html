@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ligdle: Günün futbolcusunu tahmin et</title>
-<meta name="description" content="Türk futbolundan günün oyuncusunu bul. Her tahminde renkli kutular seni cevaba yaklaştırır.">
+<meta name="description" content="Türk futbolundan günün gizli futbolcusunu bul: ipuçlarını tek tek aç ya da tahmin et, renkli kutularla cevaba yaklaş. Her gün iki yeni bulmaca.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="%VITE_SITE_URL%">
 <meta property="og:url" content="%VITE_SITE_URL%">
@@ -30,7 +30,8 @@
 <!-- Oyun JavaScript ile çizilir; bu bölüm arama motorları ve oyunu ilk kez açanlar için sayfanın düz metnidir. -->
 <section class="intro" aria-labelledby="intro-title">
   <h2 id="intro-title">Ligdle nedir?</h2>
-  <p>Ligdle, Türk futbolundan her gün bir oyuncuyu bulmaya çalıştığın bir tahmin oyunu. Arama kutusuna bir futbolcu yazarsın; Ligdle onu günün gizli oyuncusuyla karşılaştırır ve mevki, uyruk, kulüpler, doğum yılı, dönem, Süper Lig şampiyonluğu, milli maç sayısı ve aktiflik kutularını renklendirir. Yeşil kutu aynı, sarı kutu yakın, kırmızı kutu farklı demek; oklar da cevabın daha büyük mü küçük mü olduğunu gösterir.</p>
+  <p>Ligdle, Türk futbolundan her gün gizli bir oyuncuyu bulmaya çalıştığın bir tahmin oyunu ve her gün iki bulmacası var. <strong>Kim bu?</strong> modunda başta tek bir ipucu açıktır; futbolcuyu tanıdığında adını yazarsın, tanımıyorsan yeni ipucu açarsın. Ne kadar az ipucuyla bulursan o kadar iyi.</p>
+  <p><strong>Klasik Ligdle</strong> modunda ise arama kutusuna bir futbolcu yazarsın; Ligdle onu günün gizli oyuncusuyla karşılaştırır ve mevki, uyruk, kulüpler, doğum yılı, dönem, Süper Lig şampiyonluğu, milli maç sayısı ve aktiflik kutularını renklendirir. Yeşil kutu aynı, sarı kutu yakın, kırmızı kutu farklı demek; oklar da cevabın daha büyük mü küçük mü olduğunu gösterir.</p>
   <div class="intro-grid">
     <div>
       <h3>Her gün yeni bir oyuncu</h3>
@@ -39,6 +40,10 @@
     <div>
       <h3>{{players}} futbolcu</h3>
       <p>Veri setinde Süper Lig'de oynamış ya da A Milli Takım forması giymiş {{players}} oyuncu var; bunların {{foreign}} tanesi {{countries}} farklı ülkeden gelen yabancılar. Günlük cevaplar daha çok tanınan isimlerden seçilir.</p>
+    </div>
+    <div>
+      <h3>Kim bu? modu</h3>
+      <p><a href="./kim-bu/">Kim bu?</a> modunda 8 ipucu ve 5 yanlış tahmin hakkın var. Yanlış tahmin ipucu açmaz; ipucunu ne zaman açacağına sen karar verirsin.</p>
     </div>
     <div>
       <h3>Serbest oyun</h3>
